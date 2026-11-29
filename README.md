@@ -1,6 +1,6 @@
 # Comment Translate Free Pool
 
-为 VS Code **[comment-translate](https://github.com/intellism/vscode-comment-translate)** 插件提供移植自 **[FluentRead](https://github.com/FluentRead/FluentRead)** 的**免费翻译服务（Free Translation Service）**与 **Tencent TranSmart** 翻译源（仓库地址：[comment-translate-free-pool](https://github.com/Henvy-Mango/comment-translate-free-pool)）。
+为 VS Code **[comment-translate](https://github.com/intellism/vscode-comment-translate)** 插件提供移植自 **[FluentRead](https://github.com/FluentRead/FluentRead)** 的**免费翻译服务（Free Translation Service）**翻译源（仓库地址：[comment-translate-free-pool](https://github.com/Henvy-Mango/comment-translate-free-pool)）。
 
 无需填写任何 API Key、Token 或本地模型，内置 **16 个官方免密钥直连翻译通道**，支持**智能加速分流**、**优先顺序故障切换**、**延迟备用竞速**、**指数退避冷却**以及可视化渠道管理面板。
 
@@ -28,12 +28,11 @@
   16. Lingvanex（`lingvanexFree`）
 - **可视化渠道配置面板 & 快捷命令**：
   - 打开可视化设置面板单独启停渠道、调整顺序、查看实时分流权重与冷却状态、单路/全池测试连通性。
-  - 保留原有 `Tencent TranSmart Translate` (`transmart`) 翻译源以兼容旧配置。
 
 ## 使用方法
 
 1. 确保已安装 **[comment-translate](https://github.com/intellism/vscode-comment-translate)**。
-2. 在 VS Code 命令面板中执行 **`Comment Translate: Change translation source`**（更改翻译源），选择 **`Free Translation Service (免费翻译服务)`**（或保留使用 `Tencent TranSmart Translate`）。
+2. 在 VS Code 命令面板中执行 **`Comment Translate: Change translation source`**（更改翻译源），选择 **`Free Translation Service (免费翻译服务)`**。
 3. 通过以下任意方式管理免费翻译渠道与分流策略：
    - 命令面板执行 **`Free Translate: Open Settings & Channel Pool (免费翻译服务设置)`** 打开图形化设置面板（支持开关、排序、测试、重置状态）。
    - 命令面板执行 **`Free Translate: Select Enabled Channels (选择免费翻译渠道)`** 快速多选渠道。
@@ -50,12 +49,13 @@
 | `commentTranslateFree.cooldownMs` | `60000` | 瞬时故障基础冷却时间（毫秒，范围 `1000`–`300000`） |
 | `commentTranslateFree.myMemoryEmail` | `""` | 可选：填写邮箱以提高 MyMemory 每日免费字符额度 |
 
-## 开发与测试
+## 开发与测试（仅使用 pnpm）
 
 ```bash
-npm install
-npm run typecheck
-npm run lint
-npm test
-npm run esbuild
+pnpm install
+pnpm run check-types
+pnpm run lint
+pnpm test
+pnpm run compile
+pnpm run package
 ```

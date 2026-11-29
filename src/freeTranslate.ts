@@ -29,6 +29,6 @@ export class FreeTranslate implements ITranslate {
         if (last) {
             return `[${last.label}](${last.homepage})`;
         }
-        return '[Free Translate](https://transmart.qq.com)';
+        return '[Free Translate](https://github.com/Henvy-Mango/comment-translate-free-pool)';
     }
 }

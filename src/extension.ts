@@ -18,7 +18,6 @@ import {
 import type { FreeHealthPersistence, PersistedFreeHealth } from './free/fallbackRunner';
 import { FreeTranslationService, type FreeTranslationConfig } from './free/service';
 import { FreeTranslate, setFreeTranslationService } from './freeTranslate';
-import { TranSmartTranslate } from './transmart';
 import { FreeTranslationSettingsPanel } from './ui/settingsPanel';
 
 const CONFIG_SECTION = 'commentTranslateFree';
@@ -187,7 +186,6 @@ export function activate(context: vscode.ExtensionContext) {
     return {
         extendTranslate: (registry: ITranslateRegistry) => {
             registry('free', FreeTranslate);
-            registry('transmart', TranSmartTranslate);
         },
     };
 }
