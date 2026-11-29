@@ -1,26 +1,61 @@
-# Comment Translate TranSmart README
+# Comment Translate Free Pool
 
-The plugin provides a translation source via **[Tencent TranSmart](https://transmart.qq.com)** for the **comment-translate** plugin. Itself does not activate, it starts when enabled is selected.
+为 VS Code **[comment-translate](https://github.com/intellism/vscode-comment-translate)** 插件提供移植自 **[FluentRead](https://github.com/FluentRead/FluentRead)** 的**免费翻译服务（Free Translation Service）**与 **Tencent TranSmart** 翻译源（仓库地址：[comment-translate-free-pool](https://github.com/Henvy-Mango/comment-translate-free-pool)）。
 
-This plugin is adapted based on **[deepl-translate](https://github.com/intellism/deepl-translate)**.
+无需填写任何 API Key、Token 或本地模型，内置 **16 个官方免密钥直连翻译通道**，支持**智能加速分流**、**优先顺序故障切换**、**延迟备用竞速**、**指数退避冷却**以及可视化渠道管理面板。
 
-## Requirements
+## 功能特性
 
-Please install '[comment-translate](https://github.com/intellism/vscode-comment-translate)' to use
+- **双分流模式**：
+  - **智能加速（`balanced`，默认）**：基于各渠道的近期成功率、响应耗时与在途负载动态加权分流，慢请求自动触发备用竞速，失败自动换线。
+  - **优先顺序（`sequential`）**：严格按照用户设定的渠道顺序依次尝试，失败后自动切换到下一个已开启的渠道。
+- **16 个免密钥官方直连渠道**（不含本地模型、Chrome 内置 AI、DeepLX 或 Lingva 第三方代理）：
+  1. 微软翻译（`microsoft`）
+  2. B站翻译（`bilibiliFree`，`Index-Translate-35B-A3B`）
+  3. 腾讯交互翻译（`transmart`）
+  4. 火山翻译（`volcengineFree`）
+  5. 豆包网页翻译（`doubaoWeb`，实验）
+  6. 谷歌翻译（`google`）
+  7. 有道网页翻译（`youdaoFree`）
+  8. 金山词霸（`icibaFree`）
+  9. Yandex（`yandexFree`）
+  10. MyMemory（`myMemory`）
+  11. Reverso（`reversoFree`，实验）
+  12. Apertium（`apertiumFree`，不支持中文，在中文翻译多路模式中自动跳过）
+  13. 阿里翻译（`alibabaFree`）
+  14. ModernMT（`modernMtFree`）
+  15. Lara（`laraFree`）
+  16. Lingvanex（`lingvanexFree`）
+- **可视化渠道配置面板 & 快捷命令**：
+  - 打开可视化设置面板单独启停渠道、调整顺序、查看实时分流权重与冷却状态、单路/全池测试连通性。
+  - 保留原有 `Tencent TranSmart Translate` (`transmart`) 翻译源以兼容旧配置。
 
-## Use
+## 使用方法
 
-1. After installation, call the "Change translation source" command of "Comment Translate", and choose `Tencent TranSmart Translate`
-2. Directly use the "Comment Translate" interactive mode to translate the corresponding text
+1. 确保已安装 **[comment-translate](https://github.com/intellism/vscode-comment-translate)**。
+2. 在 VS Code 命令面板中执行 **`Comment Translate: Change translation source`**（更改翻译源），选择 **`Free Translation Service (免费翻译服务)`**（或保留使用 `Tencent TranSmart Translate`）。
+3. 通过以下任意方式管理免费翻译渠道与分流策略：
+   - 命令面板执行 **`Free Translate: Open Settings & Channel Pool (免费翻译服务设置)`** 打开图形化设置面板（支持开关、排序、测试、重置状态）。
+   - 命令面板执行 **`Free Translate: Select Enabled Channels (选择免费翻译渠道)`** 快速多选渠道。
+   - 命令面板执行 **`Free Translate: Select Routing Mode (选择分流模式)`** 切换智能加速 / 优先顺序。
+   - 在 VS Code `settings.json` 中配置 `commentTranslateFree.*`。
 
-## Known Issues
+## 配置项 (`settings.json`)
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+| 配置项 | 默认值 | 说明 |
+| --- | --- | --- |
+| `commentTranslateFree.mode` | `"balanced"` | 分流模式：`"balanced"`（智能加速）或 `"sequential"`（优先顺序） |
+| `commentTranslateFree.enabledProviders` | 全部 16 个渠道 | 启用的渠道 ID 列表及 `sequential` 模式尝试顺序 |
+| `commentTranslateFree.timeoutMs` | `5000` | 单路请求超时（毫秒，范围 `1000`–`15000`） |
+| `commentTranslateFree.cooldownMs` | `60000` | 瞬时故障基础冷却时间（毫秒，范围 `1000`–`300000`） |
+| `commentTranslateFree.myMemoryEmail` | `""` | 可选：填写邮箱以提高 MyMemory 每日免费字符额度 |
 
-## Release Notes
+## 开发与测试
 
-Users appreciate release notes as you update your extension.
-
-### 0.0.1
-
-Initialize the project, the basic capabilities are implemented
+```bash
+npm install
+npm run typecheck
+npm run lint
+npm test
+npm run esbuild
+```

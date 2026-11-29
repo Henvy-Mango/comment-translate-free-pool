@@ -1,8 +1,8 @@
 {
-  "name": "comment-translate-transmart",
-  "displayName": "Comment Translate TranSmart",
-  "description": "Tencent TranSmart translate source for comment-translate",
-  "version": "0.0.1",
+  "name": "comment-translate-free-pool",
+  "displayName": "Comment Translate Free Pool",
+  "description": "Free multi-channel translation pool (16 official keyless providers with smart routing & failover) and Tencent TranSmart for comment-translate",
+  "version": "0.1.0",
   "publisher": "naomi233",
   "engines": {
     "vscode": "^1.85.0"
@@ -12,6 +12,7 @@
   ],
   "keywords": [
     "translateSource",
+    "free translate",
     "tencent transmart",
     "腾讯交互翻译",
     "comment translate",
@@ -19,13 +20,13 @@
     "注释",
     "翻訳"
   ],
-  "homepage": "https://github.com/Henvy-Mango/comment-translate-transmart#readme",
+  "homepage": "https://github.com/Henvy-Mango/comment-translate-free-pool#readme",
   "bugs": {
-    "url": "https://github.com/Henvy-Mango/comment-translate-transmart/issues"
+    "url": "https://github.com/Henvy-Mango/comment-translate-free-pool/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Henvy-Mango/comment-translate-transmart.git"
+    "url": "https://github.com/Henvy-Mango/comment-translate-free-pool.git"
   },
   "activationEvents": [],
   "main": "./out/extension.js",
@@ -36,10 +37,112 @@
   "contributes": {
     "translates": [
       {
+        "translate": "free",
+        "title": "Free Translation Service (免费翻译服务)"
+      },
+      {
         "translate": "transmart",
         "title": "Tencent TranSmart Translate"
       }
-    ]
+    ],
+    "commands": [
+      {
+        "command": "commentTranslateFree.openSettings",
+        "title": "Free Translate: Open Settings & Channel Pool (免费翻译服务设置)"
+      },
+      {
+        "command": "commentTranslateFree.selectProviders",
+        "title": "Free Translate: Select Enabled Channels (选择免费翻译渠道)"
+      },
+      {
+        "command": "commentTranslateFree.selectMode",
+        "title": "Free Translate: Select Routing Mode (选择分流模式)"
+      },
+      {
+        "command": "commentTranslateFree.resetHealth",
+        "title": "Free Translate: Reset Channel Health & Cooldowns (重置渠道状态)"
+      }
+    ],
+    "configuration": {
+      "title": "Comment Translate Free",
+      "properties": {
+        "commentTranslateFree.mode": {
+          "type": "string",
+          "enum": [
+            "balanced",
+            "sequential"
+          ],
+          "enumDescriptions": [
+            "智能加速：按近期延迟、可靠性与并发加权分流，慢请求自动备用竞速并自动换线",
+            "优先顺序：严格按 enabledProviders 顺序依次尝试，失败自动切换下一个"
+          ],
+          "default": "balanced",
+          "description": "免费翻译服务分流策略 (balanced = 智能加速, sequential = 优先顺序)"
+        },
+        "commentTranslateFree.enabledProviders": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "microsoft",
+              "bilibiliFree",
+              "transmart",
+              "volcengineFree",
+              "doubaoWeb",
+              "google",
+              "youdaoFree",
+              "icibaFree",
+              "yandexFree",
+              "myMemory",
+              "reversoFree",
+              "apertiumFree",
+              "alibabaFree",
+              "modernMtFree",
+              "laraFree",
+              "lingvanexFree"
+            ]
+          },
+          "default": [
+            "microsoft",
+            "bilibiliFree",
+            "transmart",
+            "volcengineFree",
+            "doubaoWeb",
+            "google",
+            "youdaoFree",
+            "icibaFree",
+            "yandexFree",
+            "myMemory",
+            "reversoFree",
+            "apertiumFree",
+            "alibabaFree",
+            "modernMtFree",
+            "laraFree",
+            "lingvanexFree"
+          ],
+          "description": "参与免费翻译服务的免密钥渠道列表及优先级顺序"
+        },
+        "commentTranslateFree.timeoutMs": {
+          "type": "number",
+          "minimum": 1000,
+          "maximum": 15000,
+          "default": 5000,
+          "description": "单条免费翻译线路的超时时间（毫秒，范围 1000-15000）"
+        },
+        "commentTranslateFree.cooldownMs": {
+          "type": "number",
+          "minimum": 1000,
+          "maximum": 300000,
+          "default": 60000,
+          "description": "瞬时网络/服务端故障的基础冷却时间（毫秒，范围 1000-300000）"
+        },
+        "commentTranslateFree.myMemoryEmail": {
+          "type": "string",
+          "default": "",
+          "description": "可选：用于提升 MyMemory 每日免费翻译额度的邮箱地址"
+        }
+      }
+    }
   },
   "scripts": {
     "vscode:build": "vsce package --no-dependencies",
@@ -48,7 +151,9 @@
     "esbuild-base": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node",
     "esbuild": "npm run esbuild-base -- --sourcemap",
     "esbuild-watch": "npm run esbuild-base -- --sourcemap --watch",
-    "lint": "eslint src --ext ts"
+    "lint": "eslint src --ext ts",
+    "typecheck": "tsc --noEmit",
+    "test": "esbuild test/*.test.ts --bundle --outdir=out-test --format=cjs --platform=node --sourcemap && node --test out-test/*.test.js"
   },
   "devDependencies": {
     "@types/node": "18.x",
@@ -57,7 +162,8 @@
     "@typescript-eslint/parser": "^6.15.0",
     "@vscode/vsce": "^2.22.0",
     "esbuild": "^0.19.11",
-    "eslint": "^8.56.0"
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
   },
   "dependencies": {
     "comment-translate-manager": "^0.0.5"
