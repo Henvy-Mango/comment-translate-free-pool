@@ -8,6 +8,7 @@ node_modules/**
 .gitignore
 .npmrc
 .yarnrc
+UPSTREAM.md
 esbuild.js
 eslint.config.mjs
 pnpm-lock.yaml

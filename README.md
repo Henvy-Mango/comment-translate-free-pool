@@ -59,3 +59,10 @@ pnpm test
 pnpm run compile
 pnpm run package
 ```
+
+## 上游同步版本 (Upstream Sync)
+
+- **上游仓库**：[FluentRead/FluentRead](https://github.com/FluentRead/FluentRead)
+- **同步版本**：`v0.0.43`（Commit [`969bc3b`](https://github.com/FluentRead/FluentRead/commit/969bc3bd41d9c59b5c02a7348b7d5f528e0ddb44)，2026-11-29）
+- **变更对比链接**：[查看自 v0.0.43 以来的上游改动](https://github.com/FluentRead/FluentRead/compare/969bc3bd41d9c59b5c02a7348b7d5f528e0ddb44...main)
+- **文件映射与同步说明**：详见 [UPSTREAM.md](./UPSTREAM.md)
