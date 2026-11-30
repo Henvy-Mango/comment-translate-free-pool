@@ -5,8 +5,9 @@
   "version": "0.1.0",
   "publisher": "naomi233",
   "packageManager": "pnpm@11.25.0",
+  "type": "module",
   "engines": {
-    "vscode": "^1.96.0"
+    "vscode": "^1.100.0"
   },
   "categories": [
     "Other"
@@ -146,13 +147,13 @@
     "package": "pnpm run check-types && pnpm run lint && node esbuild.js --production",
     "check-types": "tsc --noEmit",
     "lint": "eslint src",
-    "test": "esbuild test/*.test.ts --bundle --outdir=out-test --format=cjs --platform=node --sourcemap && node --test out-test/*.test.js",
+    "test": "esbuild test/*.test.ts --bundle --outdir=out-test --format=esm --platform=node --sourcemap && node --test out-test/*.test.js",
     "vscode:build": "vsce package --no-dependencies",
     "vscode:publish": "vsce publish --no-dependencies"
   },
   "devDependencies": {
     "@types/node": "24.x",
-    "@types/vscode": "^1.96.0",
+    "@types/vscode": "^1.100.0",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
     "eslint": "^10.16.0",

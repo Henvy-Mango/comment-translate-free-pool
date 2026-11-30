@@ -1,4 +1,4 @@
-import { ITranslate, ITranslateOptions } from 'comment-translate-manager';
+import type { ITranslate, ITranslateOptions } from 'comment-translate-manager';
 import type { FreeTranslationService } from './free/service';
 
 let activeFreeTranslationService: FreeTranslationService | undefined;

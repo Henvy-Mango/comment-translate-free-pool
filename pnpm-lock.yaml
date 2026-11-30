@@ -16,7 +16,7 @@ importers:
         specifier: 24.x
         version: 24.19.4
       '@types/vscode':
-        specifier: ^1.96.0
+        specifier: ^1.100.0
         version: 1.146.0
       '@vscode/vsce':
         specifier: ^4.1.1

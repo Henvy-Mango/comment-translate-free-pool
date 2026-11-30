@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { ITranslateRegistry } from 'comment-translate-manager';
+import type { ITranslateRegistry } from 'comment-translate-manager';
 import {
     DEFAULT_FREE_TRANSLATION_COOLDOWN_MS,
     DEFAULT_FREE_TRANSLATION_MODE,
