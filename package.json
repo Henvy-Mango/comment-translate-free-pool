@@ -2,7 +2,7 @@
   "name": "comment-translate-free-pool",
   "displayName": "Comment Translate Free Pool",
   "description": "Free multi-channel translation pool (16 official keyless providers with smart routing & failover) for comment-translate",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "naomi233",
   "packageManager": "pnpm@11.25.0",
   "type": "module",
